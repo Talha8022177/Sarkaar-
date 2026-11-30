@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYCO 24/7 Messenger Bot</title>
+    <style>
+        /* CSS Yaha Merge Kar Diya Gaya Hai */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-image: url('wallpaper.jpg'); background-size: cover; background-position: center; background-attachment: fixed; color: #fff; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 10, 25, 0.85); z-index: -1; }
+        .container { width: 100%; max-width: 600px; margin: 20px; padding: 30px; background: rgba(15, 25, 50, 0.6); backdrop-filter: blur(10px); border: 1px solid #1e3a8a; border-radius: 15px; box-shadow: 0 0 20px rgba(0, 100, 255, 0.3); }
+        header { text-align: center; margin-bottom: 25px; }
+        header h1 { color: #60a5fa; text-shadow: 0 0 10px rgba(96, 165, 250, 0.8); font-size: 24px; }
+        .dev, .owner { font-size: 14px; color: #93c5fd; margin-top: 5px; }
+        .dev span, .owner span { color: #fff; font-weight: bold; text-shadow: 0 0 5px #3b82f6; }
+        .safe { font-size: 12px; color: #3b82f6; margin-top: 5px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; color: #bfdbfe; font-size: 14px; }
+        input[type="text"], input[type="number"], textarea { width: 100%; padding: 10px; background: rgba(0, 0, 0, 0.4); border: 1px solid #1e40af; border-radius: 8px; color: #fff; outline: none; }
+        input:focus, textarea:focus { border-color: #60a5fa; box-shadow: 0 0 8px rgba(96, 165, 250, 0.5); }
+        textarea { resize: vertical; min-height: 80px; }
+        .row { display: flex; gap: 10px; margin-bottom: 15px; }
+        .col { flex: 1; }
+        .radio-group { display: flex; gap: 20px; padding: 10px; background: rgba(0, 0, 0, 0.2); border-radius: 8px; }
+        .btn-start { width: 100%; padding: 15px; background: linear-gradient(90deg, #1d4ed8, #3b82f6); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; box-shadow: 0 0 15px rgba(59, 130, 246, 0.5); }
+        .btn-start:hover { background: linear-gradient(90deg, #3b82f6, #60a5fa); box-shadow: 0 0 20px rgba(96, 165, 250, 0.8); }
+        .task-control { margin-top: 25px; padding-top: 20px; border-top: 1px solid #1e3a8a; }
+        .task-control h3 { color: #93c5fd; margin-bottom: 10px; }
+        .btn-check, .btn-delete, .btn-update { padding: 10px 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .btn-check { background: #2563eb; color: white; }
+        .btn-delete { background: #dc2626; color: white; }
+        .btn-update { background: #1e40af; color: white; width: 100%; margin-top: 10px; }
+        #taskStatus { margin-top: 10px; font-size: 14px; color: #fbbf24; }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    <div class="container">
+        <header>
+            <h1>⚡ SYCO 24/7 Messenger Bot ⚡</h1>
+            <p class="dev">DEVELOPER: <span>Oʬıı'x Tʌɭhʌ Vııllʌƞ</span></p>
+            <p class="owner">OWNER: <span>Sɣĸoʌ- ɭɭ Mʌfiʌ</span></p>
+            <p class="safe">• SAFE PACING •</p>
+        </header>
+
+        <div class="form-group">
+            <label>Chat Mode:</label>
+            <div class="radio-group">
+                <label><input type="radio" name="chatMode" value="e2ee" checked> 🔐 E2EE Chat</label>
+                <label><input type="radio" name="chatMode" value="normal"> 💬 Normal Group/Chat</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Primary Raw Cookies (Required):</label>
+            <textarea id="cookies" placeholder="Yaha cookies paste karein..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Backup Raw Cookies (Optional):</label>
+            <textarea id="backupCookies" placeholder="Backup cookies..."></textarea>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Target ID:</label>
+                <input type="text" id="targetId" placeholder="Facebook ID">
+            </div>
+            <div class="col">
+                <label>Haters Name (Prefix):</label>
+                <input type="text" id="prefix" placeholder="Prefix text">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Messages (One per line):</label>
+            <textarea id="messages" placeholder="Msg 1&#10;Msg 2&#10;Msg 3"></textarea>
+            <input type="file" id="fileUpload" accept=".txt">
+        </div>
+
+        <div class="form-group">
+            <label>Delay (Seconds): (Min 15s)</label>
+            <input type="number" id="delay" value="15" min="15">
+        </div>
+
+        <button onclick="startTask()" class="btn-start">🚀 Start 24/7 Safe Task</button>
+
+        <div class="task-control">
+            <h3>🔍 Task Control</h3>
+            <div class="row">
+                <input type="text" id="taskIdInput" placeholder="Enter Task ID">
+                <button onclick="checkTask()" class="btn-check">👁️ Check</button>
+                <button onclick="deleteTask()" class="btn-delete">🗑️ Delete</button>
+            </div>
+            <p id="taskStatus">Waiting...</p>
+        </div>
+
+        <div class="form-group">
+            <label>Update Primary Raw Cookies:</label>
+            <textarea id="updateCookies" placeholder="New cookies..."></textarea>
+            <button class="btn-update">🔄 Update Cookies</button>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript Yaha Merge Kar Diya Gaya Hai
+        const API_BASE = window.location.origin;
+
+        document.getElementById('fileUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('messages').value = e.target.result;
+                };
+                reader.readAsText(file);
+            }
+        });
+
+        async function startTask() {
+            const cookies = document.getElementById('cookies').value;
+            const backupCookies = document.getElementById('backupCookies').value;
+            const targetId = document.getElementById('targetId').value;
+            const prefix = document.getElementById('prefix').value;
+            const messages = document.getElementById('messages').value.split('\n').filter(m => m.trim() !== '');
+            const delay = document.getElementById('delay').value;
+
+            if (!cookies || !targetId || messages.length === 0) {
+                alert("Cookies, Target ID aur Messages required hain!");
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/api/start-task`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ cookies, backupCookies, targetId, prefix, messages, delay })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert(`Task Started! ID: ${data.taskId}`);
+                    document.getElementById('taskIdInput').value = data.taskId;
+                } else {
+                    alert("Error: " + data.error);
+                }
+            } catch (err) {
+                alert("Server Error!");
+            }
+        }
+
+        async function checkTask() {
+            const taskId = document.getElementById('taskIdInput').value;
+            if (!taskId) return alert("Task ID daalo!");
+            try {
+                const res = await fetch(`${API_BASE}/api/check/${taskId}`);
+                const data = await res.json();
+                if (data.error) {
+                    document.getElementById('taskStatus').innerText = "❌ " + data.error;
+                } else {
+                    document.getElementById('taskStatus').innerText = `Status: ${data.status} | Sent: ${data.sent}/${data.total}`;
+                }
+            } catch (err) {
+                alert("Check failed!");
+            }
+        }
+
+        async function deleteTask() {
+            const taskId = document.getElementById('taskIdInput').value;
+            if (!taskId) return alert("Task ID daalo!");
+            try {
+                const res = await fetch(`${API_BASE}/api/delete/${taskId}`, { method: 'DELETE' });
+                const data = await res.json();
+                if (data.success) {
+                    alert("Task Deleted!");
+                    document.getElementById('taskStatus').innerText = "Waiting...";
+                    document.getElementById('taskIdInput').value = "";
+                } else {
+                    alert(data.error);
+                }
+            } catch (err) {
+                alert("Delete failed!");
+            }
+        }
+    </script>
+</body>
+  </html>
